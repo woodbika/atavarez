@@ -10,6 +10,12 @@ function firstArticleNumber(title) {
   return match ? Number(match[1]) : null;
 }
 
+function resourceSortTitle(resource) {
+  if (resource.type !== "test") return resource.title;
+  // Compare explicit test numbers alike without changing their displayed titles.
+  return resource.title.replace(/^(test)\s+n\s*\.?\s*[º°o]\.?\s*(?=\d)/i, "$1 ");
+}
+
 function resourceDisplayOrder(resource) {
   if (resource.type === "teoria") return 0;
   if (resource.type === "resumen") return 1;
@@ -48,7 +54,7 @@ export class ResourceRepository {
         byTheme ||
         byType ||
         byArticle ||
-        a.title.localeCompare(b.title, "es", { numeric: true })
+        resourceSortTitle(a).localeCompare(resourceSortTitle(b), "es", { numeric: true })
       );
     });
     this.resourceById = new Map(this.resources.map((resource) => [resource.id, resource]));

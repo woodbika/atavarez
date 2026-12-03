@@ -310,7 +310,7 @@ test("todos los tests IVOT del Tema 2 explican sus respuestas", () => {
   });
 });
 
-test("los tests IVOT de los Temas 3 a 13, 15 a 18 y 28 a 34 explican todas sus respuestas", () => {
+test("los tests IVOT de los Temas 3 a 13, 15 a 19 y 28 a 34 explican todas sus respuestas", () => {
   const expectedByTheme = new Map([
     ["03", { tests: 5, questions: 121 }],
     ["04", { tests: 5, questions: 169 }],
@@ -327,6 +327,7 @@ test("los tests IVOT de los Temas 3 a 13, 15 a 18 y 28 a 34 explican todas sus r
     ["16", { tests: 2, questions: 52 }],
     ["17", { tests: 4, questions: 97 }],
     ["18", { tests: 18, questions: 235 }],
+    ["19", { tests: 7, questions: 126 }],
     ["28", { tests: 2, questions: 47 }],
     ["29", { tests: 5, questions: 92 }],
     ["30", { tests: 5, questions: 96 }],
@@ -438,11 +439,11 @@ test("todas las explicaciones superan la auditoría pedagógica", () => {
   assert.deepEqual(errors, []);
   assert.deepEqual(warnings, []);
   assert.deepEqual(stats, {
-    tests: 115,
-    questions: 2308,
-    directReferences: 2174,
-    contextualReferences: 134,
-    theoryDiscrepancies: 28,
+    tests: 122,
+    questions: 2434,
+    directReferences: 2299,
+    contextualReferences: 135,
+    theoryDiscrepancies: 34,
   });
 });
 
@@ -530,7 +531,7 @@ test("el test completo del Tema 2 conserva todas las explicaciones", () => {
   });
 });
 
-test("los tests completos de los Temas 3 a 13, 15 a 18 y 28 a 34 conservan sus explicaciones", () => {
+test("los tests completos de los Temas 3 a 13, 15 a 19 y 28 a 34 conservan sus explicaciones", () => {
   const repository = new ResourceRepository(resources, oppositions, questionBanks);
   const expectedByTheme = new Map([
     ["03", 121],
@@ -548,6 +549,7 @@ test("los tests completos de los Temas 3 a 13, 15 a 18 y 28 a 34 conservan sus e
     ["16", 52],
     ["17", 97],
     ["18", 235],
+    ["19", 126],
     ["28", 47],
     ["29", 92],
     ["30", 96],
@@ -3053,6 +3055,92 @@ test("el tema 16 reúne teoría, dos tests IVOT y un test completo", () => {
   assert.equal(completeTest.data.preguntas.length, 52);
   assert.equal(completeTest.data.explicaciones.preguntas.length, 52);
   assert.deepEqual(completeTest.data.fuente.tests, expectedTestIds);
+});
+
+test("el tema 19 ordena sus recursos y enlaza cada test con los bloques que pregunta", () => {
+  const oppositionId = "gobierno-vasco-administrativo-c1";
+  const repository = new ResourceRepository(resources, oppositions, questionBanks);
+  const [theory, ...items] = repository.getResources(oppositionId, "19");
+  const testIds = Array.from({ length: 7 }, (_, index) =>
+    `test-gestion-documentacion-archivos-oficina-numero-${index + 1}`);
+  const completeId = `test-completo-${oppositionId}-tema-19`;
+  const counts = [13, 15, 20, 18, 25, 24, 11];
+  const blockSelections = [
+    ["documento", "validez-documento", "componentes-documento"],
+    ["ciclo-de-vida", "expediente", "componentes-expediente"],
+    ["cuadro-de-clasificacion", "calendario-de-conservacion"],
+    ["normativa", "ambito-y-niveles-de-archivo"],
+    [
+      "clasificacion",
+      "ordenacion",
+      "descripcion",
+      "archivado-de-expedientes",
+      "instalacion",
+      "transferencia",
+      "tareas-previas-a-la-transferencia",
+      "consulta",
+      "expurgo",
+    ],
+    [
+      "ley-39-articulo-9",
+      "ley-39-articulo-10",
+      "ley-39-articulo-11",
+      "ley-40-articulo-40",
+      "ley-40-articulo-41",
+      "ley-40-articulo-42",
+      "ley-40-articulo-43",
+    ],
+    ["sustitucion-por-copias-autenticas", "preservacion-electronica"],
+  ];
+
+  assert.equal(theory.id, "tema-19-gobierno-vasco");
+  assert.equal(theory.type, "teoria");
+  assert.equal(theory.source.archivo, "tema-19-gobierno-vasco.pdf");
+  assert.equal(theory.source.paginas, 21);
+  assert.deepEqual(items.map((item) => item.id), [...testIds, completeId]);
+  const theoryBlocks = new Set(theory.data.bloques.map((block) => block.id));
+
+  items.slice(0, -1).forEach((item, index) => {
+    const blockIds = blockSelections[index];
+    const explanations = item.data.explicaciones;
+    assert.equal(item.author.id, "ivot");
+    assert.equal(item.theoryNotice, undefined);
+    assert.deepEqual(item.relatedTheory, { resourceId: theory.id, selection: { blockIds } });
+    assert.equal(item.data.preguntas.length, counts[index]);
+    assert.equal(explanations.preguntas.length, counts[index]);
+    assert.deepEqual(
+      new Set(explanations.preguntas.map(({ referencia }) => referencia.bloqueId)),
+      new Set(blockIds),
+    );
+    assert.ok(blockIds.every((id) => theoryBlocks.has(id)));
+  });
+
+  const completeTest = repository.getTestById(completeId);
+  assert.deepEqual(completeTest.fuente.tests, testIds);
+  assert.equal(completeTest.preguntas.length, 126);
+  assert.equal(completeTest.explicaciones.preguntas.length, 126);
+});
+
+test("el tema 19 conserva las claves discutidas y distingue la evidencia contextual", () => {
+  const expectedNotes = [
+    [1, 7, "c"], [2, 3, "d"], [4, 3, "b"],
+    [5, 14, "b"], [6, 7, "b"], [6, 24, "b"],
+  ];
+  const sourceTests = resources.filter((resource) =>
+    resource.id.startsWith("test-gestion-documentacion-archivos-oficina-numero-"));
+  const notes = [];
+  const contextual = [];
+  sourceTests.forEach(({ data }, index) => {
+    const questions = new Map(data.preguntas.map((question) => [question.id, question]));
+    for (const { preguntaId, referencia, notaRevision } of data.explicaciones.preguntas) {
+      if (referencia.alcance === "contextual") contextual.push([index + 1, preguntaId]);
+      if (notaRevision?.tipo === "discrepancia-teorica") {
+        notes.push([index + 1, preguntaId, questions.get(preguntaId).respuestaCorrecta]);
+      }
+    }
+  });
+  assert.deepEqual(notes, expectedNotes);
+  assert.deepEqual(contextual, [[1, 5]]);
 });
 
 test("el tema 18 reúne sus tests IVOT en un test completo", () => {

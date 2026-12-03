@@ -1,5 +1,13 @@
 export const updates = Object.freeze([
   Object.freeze({
+    id: "teoria-tests-gestion-documental-tema-19",
+    category: "Nuevos recursos",
+    publishedAt: "2026-12-03T11:39:09+01:00",
+    title: "Teoría y tests de gestión documental",
+    description:
+      "El Tema 19 incorpora una lectura estructurada con acceso al PDF, siete tests IVOT y un test completo con 126 preguntas sobre archivos de oficina y documentación electrónica. La revisión explica cada respuesta y señala las discrepancias con el temario sin cambiar las soluciones originales.",
+  }),
+  Object.freeze({
     id: "teoria-tests-pvd-primeros-auxilios-temas-12-13",
     category: "Nuevos recursos",
     publishedAt: "2026-11-22T15:12:25+01:00",

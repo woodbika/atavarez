@@ -26,6 +26,7 @@ import explicacionesTema15 from "./explanations/gobierno-vasco-administrativo-c1
 import explicacionesTema16 from "./explanations/gobierno-vasco-administrativo-c1/tema-16/index.js";
 import explicacionesTema17 from "./explanations/gobierno-vasco-administrativo-c1/tema-17/index.js";
 import explicacionesTema18 from "./explanations/gobierno-vasco-administrativo-c1/tema-18/index.js";
+import explicacionesTema19 from "./explanations/gobierno-vasco-administrativo-c1/tema-19/index.js";
 import explicacionesTema28 from "./explanations/gobierno-vasco-administrativo-c1/tema-28/index.js";
 import explicacionesTema29 from "./explanations/gobierno-vasco-administrativo-c1/tema-29/index.js";
 import explicacionesTema30 from "./explanations/gobierno-vasco-administrativo-c1/tema-30/index.js";
@@ -116,6 +117,13 @@ import testEmpleoPublico146a148 from "./tests/gobierno-vasco-administrativo-c1/t
 import testEmpleoPublico149a152 from "./tests/gobierno-vasco-administrativo-c1/tema-18/tests-ivot/test-de-la-ley-11-2022-de-empleo-publico-vasco-articulos-149-a-152.js";
 import testEmpleoPublico153a155 from "./tests/gobierno-vasco-administrativo-c1/tema-18/tests-ivot/test-de-la-ley-11-2022-de-empleo-publico-vasco-articulos-153-a-155.js";
 import testEmpleoPublico156a160 from "./tests/gobierno-vasco-administrativo-c1/tema-18/tests-ivot/test-de-la-ley-11-2022-de-empleo-publico-vasco-articulos-156-a-160.js";
+import testGestionDocumentacionArchivos1 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-1.js";
+import testGestionDocumentacionArchivos2 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-2.js";
+import testGestionDocumentacionArchivos3 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-3.js";
+import testGestionDocumentacionArchivos4 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-4.js";
+import testGestionDocumentacionArchivos5 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-5.js";
+import testGestionDocumentacionArchivos6 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-6.js";
+import testGestionDocumentacionArchivos7 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-7.js";
 import testFuentesDerecho1 from "./tests/gobierno-vasco-administrativo-c1/tema-28/tests-ivot/test-de-fuentes-del-derecho-1.js";
 import testFuentesDerecho2 from "./tests/gobierno-vasco-administrativo-c1/tema-28/tests-ivot/test-de-fuentes-del-derecho-2.js";
 import testLey40Articulos5a7 from "./tests/gobierno-vasco-administrativo-c1/tema-29/tests-ivot/test-de-la-ley-40-2015-articulos-5-a-7.js";
@@ -168,6 +176,7 @@ import teoriaPresupuestoGastos from "./resources/gobierno-vasco-administrativo-c
 import teoriaPresupuestoIngresos from "./resources/gobierno-vasco-administrativo-c1/tema-16/teoria/tema-16-presupuesto-ingresos.js";
 import teoriaEmpleoPublicoVasco from "./resources/gobierno-vasco-administrativo-c1/tema-17/teoria/tema-17-empleo-publico-vasco.js";
 import teoriaAccesoEmpleoPublicoVasco from "./resources/gobierno-vasco-administrativo-c1/tema-18/teoria/tema-18-empleo-publico-vasco.js";
+import teoriaGestionDocumental from "./resources/gobierno-vasco-administrativo-c1/tema-19/teoria/tema-19-gobierno-vasco.js";
 import resumenSituacionesAdministrativas from "./resources/gobierno-vasco-administrativo-c1/tema-18/resumen/resumen-situaciones-administrativas.js";
 import explicacionAdscripcionProvisional from "./resources/gobierno-vasco-administrativo-c1/tema-18/explicaciones/articulo-105-adscripcion-provisional.js";
 import teoriaFuentesDerechoAdministrativo from "./resources/gobierno-vasco-administrativo-c1/tema-28/teoria/tema-28-fuentes-derecho-administrativo.js";
@@ -493,6 +502,69 @@ const relatedTheoryByTestId = new Map([
     resourceId: teoriaAccesoEmpleoPublicoVasco.id,
     selection: { articles: { from: 156, to: 160 } },
   }],
+  [testGestionDocumentacionArchivos1.id, {
+    resourceId: teoriaGestionDocumental.id,
+    selection: { blockIds: [
+      "documento",
+      "validez-documento",
+      "componentes-documento",
+    ] },
+  }],
+  [testGestionDocumentacionArchivos2.id, {
+    resourceId: teoriaGestionDocumental.id,
+    selection: { blockIds: [
+      "ciclo-de-vida",
+      "expediente",
+      "componentes-expediente",
+    ] },
+  }],
+  [testGestionDocumentacionArchivos3.id, {
+    resourceId: teoriaGestionDocumental.id,
+    selection: { blockIds: [
+      "cuadro-de-clasificacion",
+      "calendario-de-conservacion",
+    ] },
+  }],
+  [testGestionDocumentacionArchivos4.id, {
+    resourceId: teoriaGestionDocumental.id,
+    selection: { blockIds: [
+      "normativa",
+      "ambito-y-niveles-de-archivo",
+    ] },
+  }],
+  [testGestionDocumentacionArchivos5.id, {
+    resourceId: teoriaGestionDocumental.id,
+    selection: { blockIds: [
+      "clasificacion",
+      "ordenacion",
+      "descripcion",
+      "archivado-de-expedientes",
+      "instalacion",
+      "transferencia",
+      "tareas-previas-a-la-transferencia",
+      "consulta",
+      "expurgo",
+    ] },
+  }],
+  [testGestionDocumentacionArchivos6.id, {
+    resourceId: teoriaGestionDocumental.id,
+    selection: { blockIds: [
+      "ley-39-articulo-9",
+      "ley-39-articulo-10",
+      "ley-39-articulo-11",
+      "ley-40-articulo-40",
+      "ley-40-articulo-41",
+      "ley-40-articulo-42",
+      "ley-40-articulo-43",
+    ] },
+  }],
+  [testGestionDocumentacionArchivos7.id, {
+    resourceId: teoriaGestionDocumental.id,
+    selection: { blockIds: [
+      "sustitucion-por-copias-autenticas",
+      "preservacion-electronica",
+    ] },
+  }],
   [testFuentesDerecho1.id, {
     resourceId: teoriaFuentesDerechoAdministrativo.id,
     selection: {
@@ -702,6 +774,7 @@ const answerExplanationsByTestId = new Map([
   ...explicacionesTema16.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema17.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema18.map((explanations) => [explanations.testId, explanations]),
+  ...explicacionesTema19.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema28.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema29.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema30.map((explanations) => [explanations.testId, explanations]),
@@ -829,6 +902,14 @@ export const gobiernoVascoAdministrativoC1Resources = Object.freeze([
   testResource(testEmpleoPublico149a152),
   testResource(testEmpleoPublico153a155),
   testResource(testEmpleoPublico156a160),
+  theoryResource(teoriaGestionDocumental),
+  testResource(testGestionDocumentacionArchivos1),
+  testResource(testGestionDocumentacionArchivos2),
+  testResource(testGestionDocumentacionArchivos3),
+  testResource(testGestionDocumentacionArchivos4),
+  testResource(testGestionDocumentacionArchivos5),
+  testResource(testGestionDocumentacionArchivos6),
+  testResource(testGestionDocumentacionArchivos7),
   theoryResource(teoriaFuentesDerechoAdministrativo),
   testResource(testFuentesDerecho1),
   testResource(testFuentesDerecho2),
