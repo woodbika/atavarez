@@ -47,7 +47,9 @@ export function validateQuestions(questions, path, errors) {
       }
     });
 
-    if (!optionIds.has(question.respuestaCorrecta)) {
+    const unavailableWithoutAnswer =
+      question.disponible === false && question.respuestaCorrecta === null;
+    if (!unavailableWithoutAnswer && !optionIds.has(question.respuestaCorrecta)) {
       errors.push(`${questionPath}.respuestaCorrecta: no coincide con ninguna opción.`);
     }
   });

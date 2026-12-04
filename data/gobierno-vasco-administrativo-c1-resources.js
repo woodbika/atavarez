@@ -27,6 +27,7 @@ import explicacionesTema16 from "./explanations/gobierno-vasco-administrativo-c1
 import explicacionesTema17 from "./explanations/gobierno-vasco-administrativo-c1/tema-17/index.js";
 import explicacionesTema18 from "./explanations/gobierno-vasco-administrativo-c1/tema-18/index.js";
 import explicacionesTema19 from "./explanations/gobierno-vasco-administrativo-c1/tema-19/index.js";
+import explicacionesTema20 from "./explanations/gobierno-vasco-administrativo-c1/tema-20/index.js";
 import explicacionesTema28 from "./explanations/gobierno-vasco-administrativo-c1/tema-28/index.js";
 import explicacionesTema29 from "./explanations/gobierno-vasco-administrativo-c1/tema-29/index.js";
 import explicacionesTema30 from "./explanations/gobierno-vasco-administrativo-c1/tema-30/index.js";
@@ -124,6 +125,9 @@ import testGestionDocumentacionArchivos4 from "./tests/gobierno-vasco-administra
 import testGestionDocumentacionArchivos5 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-5.js";
 import testGestionDocumentacionArchivos6 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-6.js";
 import testGestionDocumentacionArchivos7 from "./tests/gobierno-vasco-administrativo-c1/tema-19/tests-ivot/test-gestion-documentacion-archivos-oficina-numero-7.js";
+import testRegistrosElectronicosEuskadi1 from "./tests/gobierno-vasco-administrativo-c1/tema-20/tests-ivot/test-registros-electronicos-euskadi-numero-1.js";
+import testRegistrosElectronicosEuskadi2 from "./tests/gobierno-vasco-administrativo-c1/tema-20/tests-ivot/test-registros-electronicos-euskadi-numero-2.js";
+import testRegistrosElectronicosEuskadi3 from "./tests/gobierno-vasco-administrativo-c1/tema-20/tests-ivot/test-registros-electronicos-euskadi-numero-3.js";
 import testFuentesDerecho1 from "./tests/gobierno-vasco-administrativo-c1/tema-28/tests-ivot/test-de-fuentes-del-derecho-1.js";
 import testFuentesDerecho2 from "./tests/gobierno-vasco-administrativo-c1/tema-28/tests-ivot/test-de-fuentes-del-derecho-2.js";
 import testLey40Articulos5a7 from "./tests/gobierno-vasco-administrativo-c1/tema-29/tests-ivot/test-de-la-ley-40-2015-articulos-5-a-7.js";
@@ -177,6 +181,7 @@ import teoriaPresupuestoIngresos from "./resources/gobierno-vasco-administrativo
 import teoriaEmpleoPublicoVasco from "./resources/gobierno-vasco-administrativo-c1/tema-17/teoria/tema-17-empleo-publico-vasco.js";
 import teoriaAccesoEmpleoPublicoVasco from "./resources/gobierno-vasco-administrativo-c1/tema-18/teoria/tema-18-empleo-publico-vasco.js";
 import teoriaGestionDocumental from "./resources/gobierno-vasco-administrativo-c1/tema-19/teoria/tema-19-gobierno-vasco.js";
+import teoriaRegistrosElectronicosEuskadi from "./resources/gobierno-vasco-administrativo-c1/tema-20/teoria/tema-20-gobierno-vasco.js";
 import resumenSituacionesAdministrativas from "./resources/gobierno-vasco-administrativo-c1/tema-18/resumen/resumen-situaciones-administrativas.js";
 import explicacionAdscripcionProvisional from "./resources/gobierno-vasco-administrativo-c1/tema-18/explicaciones/articulo-105-adscripcion-provisional.js";
 import teoriaFuentesDerechoAdministrativo from "./resources/gobierno-vasco-administrativo-c1/tema-28/teoria/tema-28-fuentes-derecho-administrativo.js";
@@ -565,6 +570,38 @@ const relatedTheoryByTestId = new Map([
       "preservacion-electronica",
     ] },
   }],
+  [testRegistrosElectronicosEuskadi1.id, {
+    resourceId: teoriaRegistrosElectronicosEuskadi.id,
+    selection: { blockIds: [
+      "organizacion-y-funcionamiento-de-los-registros-electronicos",
+      "concepto-de-registro-electronico",
+      "funcionamiento-del-registro-electronico",
+      "marco-legal-del-registro-electronico",
+      "copias-autenticas-y-recibos",
+    ] },
+  }],
+  [testRegistrosElectronicosEuskadi2.id, {
+    resourceId: teoriaRegistrosElectronicosEuskadi.id,
+    selection: { blockIds: [
+      "funcionamiento-del-registro-electronico",
+      "clases-de-registros-electronicos",
+      "caracteristicas-del-registro-electronico",
+      "opciones-de-presentacion",
+      "asistencia-y-digitalizacion-en-oamr",
+      "requisitos-de-presentacion",
+      "sistema-de-intercambio-registral",
+    ] },
+  }],
+  [testRegistrosElectronicosEuskadi3.id, {
+    resourceId: teoriaRegistrosElectronicosEuskadi.id,
+    selection: { blockIds: [
+      "asistencia-y-digitalizacion-en-oamr",
+      "copias-autenticas-y-recibos",
+      "representacion-y-apoderamientos",
+      "sistema-de-intercambio-registral",
+      "sistemas-de-interoperabilidad",
+    ] },
+  }],
   [testFuentesDerecho1.id, {
     resourceId: teoriaFuentesDerechoAdministrativo.id,
     selection: {
@@ -775,6 +812,7 @@ const answerExplanationsByTestId = new Map([
   ...explicacionesTema17.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema18.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema19.map((explanations) => [explanations.testId, explanations]),
+  ...explicacionesTema20.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema28.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema29.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema30.map((explanations) => [explanations.testId, explanations]),
@@ -910,6 +948,10 @@ export const gobiernoVascoAdministrativoC1Resources = Object.freeze([
   testResource(testGestionDocumentacionArchivos5),
   testResource(testGestionDocumentacionArchivos6),
   testResource(testGestionDocumentacionArchivos7),
+  theoryResource(teoriaRegistrosElectronicosEuskadi),
+  testResource(testRegistrosElectronicosEuskadi1),
+  testResource(testRegistrosElectronicosEuskadi2),
+  testResource(testRegistrosElectronicosEuskadi3),
   theoryResource(teoriaFuentesDerechoAdministrativo),
   testResource(testFuentesDerecho1),
   testResource(testFuentesDerecho2),

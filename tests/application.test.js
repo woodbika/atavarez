@@ -113,6 +113,7 @@ test("el registro contiene todos los tests con un formato válido", () => {
 
     item.preguntas.forEach((question) => {
       assert.ok(question.enunciado);
+      if (question.disponible === false && question.respuestaCorrecta === null) return;
       assert.ok(question.opciones.some((option) => option.id === question.respuestaCorrecta));
     });
   });
@@ -310,7 +311,7 @@ test("todos los tests IVOT del Tema 2 explican sus respuestas", () => {
   });
 });
 
-test("los tests IVOT de los Temas 3 a 13, 15 a 19 y 28 a 34 explican todas sus respuestas", () => {
+test("los tests IVOT de los Temas 3 a 13, 15 a 20 y 28 a 34 incluyen todas sus explicaciones", () => {
   const expectedByTheme = new Map([
     ["03", { tests: 5, questions: 121 }],
     ["04", { tests: 5, questions: 169 }],
@@ -328,6 +329,7 @@ test("los tests IVOT de los Temas 3 a 13, 15 a 19 y 28 a 34 explican todas sus r
     ["17", { tests: 4, questions: 97 }],
     ["18", { tests: 18, questions: 235 }],
     ["19", { tests: 7, questions: 126 }],
+    ["20", { tests: 3, questions: 53 }],
     ["28", { tests: 2, questions: 47 }],
     ["29", { tests: 5, questions: 92 }],
     ["30", { tests: 5, questions: 96 }],
@@ -439,11 +441,11 @@ test("todas las explicaciones superan la auditoría pedagógica", () => {
   assert.deepEqual(errors, []);
   assert.deepEqual(warnings, []);
   assert.deepEqual(stats, {
-    tests: 122,
-    questions: 2434,
-    directReferences: 2299,
-    contextualReferences: 135,
-    theoryDiscrepancies: 34,
+    tests: 125,
+    questions: 2487,
+    directReferences: 2342,
+    contextualReferences: 145,
+    theoryDiscrepancies: 39,
   });
 });
 
@@ -531,7 +533,7 @@ test("el test completo del Tema 2 conserva todas las explicaciones", () => {
   });
 });
 
-test("los tests completos de los Temas 3 a 13, 15 a 19 y 28 a 34 conservan sus explicaciones", () => {
+test("los tests completos de los Temas 3 a 13, 15 a 20 y 28 a 34 conservan sus explicaciones", () => {
   const repository = new ResourceRepository(resources, oppositions, questionBanks);
   const expectedByTheme = new Map([
     ["03", 121],
@@ -550,6 +552,7 @@ test("los tests completos de los Temas 3 a 13, 15 a 19 y 28 a 34 conservan sus e
     ["17", 97],
     ["18", 235],
     ["19", 126],
+    ["20", 52],
     ["28", 47],
     ["29", 92],
     ["30", 96],
@@ -3055,6 +3058,97 @@ test("el tema 16 reúne teoría, dos tests IVOT y un test completo", () => {
   assert.equal(completeTest.data.preguntas.length, 52);
   assert.equal(completeTest.data.explicaciones.preguntas.length, 52);
   assert.deepEqual(completeTest.data.fuente.tests, expectedTestIds);
+});
+
+test("el tema 20 ofrece la teoría con PDF, tres tests vinculados y su recopilación IVOT", () => {
+  const oppositionId = "gobierno-vasco-administrativo-c1";
+  const repository = new ResourceRepository(resources, oppositions, questionBanks);
+  const [theory, ...items] = repository.getResources(oppositionId, "20");
+  const testIds = [1, 2, 3].map((number) => `test-registros-electronicos-euskadi-numero-${number}`);
+  const completeId = `test-completo-${oppositionId}-tema-20`;
+  const counts = [11, 14, 28];
+  const blockSelections = [
+    [
+      "organizacion-y-funcionamiento-de-los-registros-electronicos",
+      "concepto-de-registro-electronico",
+      "funcionamiento-del-registro-electronico",
+      "marco-legal-del-registro-electronico",
+      "copias-autenticas-y-recibos",
+    ],
+    [
+      "funcionamiento-del-registro-electronico",
+      "clases-de-registros-electronicos",
+      "caracteristicas-del-registro-electronico",
+      "opciones-de-presentacion",
+      "asistencia-y-digitalizacion-en-oamr",
+      "requisitos-de-presentacion",
+      "sistema-de-intercambio-registral",
+    ],
+    [
+      "asistencia-y-digitalizacion-en-oamr",
+      "copias-autenticas-y-recibos",
+      "representacion-y-apoderamientos",
+      "sistema-de-intercambio-registral",
+      "sistemas-de-interoperabilidad",
+    ],
+  ];
+
+  assert.equal(theory.id, "tema-20-gobierno-vasco");
+  assert.equal(theory.type, "teoria");
+  assert.equal(theory.source.archivo, "tema-20-gobierno-vasco.pdf");
+  assert.equal(theory.source.paginas, 21);
+  assert.deepEqual(items.map((item) => item.id), [...testIds, completeId]);
+  const blocks = new Set(theory.data.bloques.map(({ id }) => id));
+  const contextual = [];
+  const notes = [];
+  items.slice(0, -1).forEach((item, index) => {
+    const blockIds = blockSelections[index];
+    assert.equal(item.author.id, "ivot");
+    assert.equal(item.theoryNotice, undefined);
+    assert.deepEqual(item.relatedTheory, { resourceId: theory.id, selection: { blockIds } });
+    assert.equal(item.data.preguntas.length, counts[index]);
+    assert.equal(item.data.explicaciones.preguntas.length, counts[index]);
+    assert.ok(blockIds.every((id) => blocks.has(id)));
+    const byId = new Map(item.data.preguntas.map((question) => [question.id, question]));
+    for (const explanation of item.data.explicaciones.preguntas) {
+      const { preguntaId, referencia, notaRevision } = explanation;
+      assert.ok(blockIds.includes(referencia.bloqueId));
+      if (referencia.alcance === "contextual") contextual.push([index + 1, preguntaId]);
+      if (notaRevision) {
+        assert.equal(notaRevision.tipo, "discrepancia-teorica");
+        notes.push([index + 1, preguntaId, byId.get(preguntaId).respuestaCorrecta]);
+      }
+    }
+  });
+  assert.deepEqual(contextual, [
+    [1, 11], [2, 8], [3, 1], [3, 13], [3, 16], [3, 17], [3, 24], [3, 26], [3, 27], [3, 28],
+  ]);
+  assert.deepEqual(notes, [[1, 5, "b"], [1, 11, "a"], [2, 10, "a"], [3, 2, "b"], [3, 27, "b"]]);
+
+  const complete = repository.getTestById(completeId);
+  assert.deepEqual(complete.fuente.tests, testIds);
+  assert.equal(complete.preguntas.length, 52);
+  assert.equal(complete.explicaciones.preguntas.length, 52);
+  assert.ok(!complete.preguntas.some(({ id }) => id === `${testIds[1]}:8`));
+  assert.ok(!complete.explicaciones.preguntas.some(({ preguntaId }) => preguntaId === `${testIds[1]}:8`));
+});
+
+test("el test 2 del tema 20 conserva la pregunta impugnable sin asignarle una solución", () => {
+  const source = resources.find(({ id }) => id === "test-registros-electronicos-euskadi-numero-2");
+  const question = source.data.preguntas.find(({ id }) => id === 8);
+  assert.equal(question.disponible, false);
+  assert.equal(question.respuestaCorrecta, null);
+  const explanation = source.data.explicaciones.preguntas.find(({ preguntaId }) => preguntaId === 8);
+  assert.deepEqual(Object.keys(explanation.descartes), ["a", "b", "c", "d"]);
+  const attempt = createTestAttempt(source, source.data);
+  assert.equal(attempt.test.preguntas.length, 13);
+  assert.equal(attempt.test.explicaciones.preguntas.length, 13);
+  assert.ok(attempt.test.preguntas.every(({ id }) => id !== 8));
+
+  const invalid = structuredClone(source);
+  invalid.data.preguntas.find(({ id }) => id === 8).disponible = true;
+  assert.ok(validateResources([invalid], oppositions, authors).some((error) =>
+    error.includes("respuestaCorrecta: no coincide con ninguna opción")));
 });
 
 test("el tema 19 ordena sus recursos y enlaza cada test con los bloques que pregunta", () => {

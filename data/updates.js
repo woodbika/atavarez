@@ -1,5 +1,13 @@
 export const updates = Object.freeze([
   Object.freeze({
+    id: "teoria-tests-registros-electronicos-tema-20",
+    category: "Nuevos recursos",
+    publishedAt: "2026-12-04T13:41:16+01:00",
+    title: "Teoría y tests de registros electrónicos",
+    description:
+      "El Tema 20 incorpora teoría con acceso al PDF y tres tests IVOT sobre registros electrónicos en Euskadi, intercambio registral e interoperabilidad. El test completo reúne 52 preguntas evaluables con explicaciones; la pregunta impugnable queda fuera de la puntuación.",
+  }),
+  Object.freeze({
     id: "teoria-tests-gestion-documental-tema-19",
     category: "Nuevos recursos",
     publishedAt: "2026-12-03T11:39:09+01:00",
