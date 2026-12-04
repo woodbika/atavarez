@@ -29,3 +29,6 @@ pnpm-debug.log*
 *.tmp
 *.temp
 *~
+
+# PDF de origen de los tests: se conserva solo el JS
+/data/tests/**/*.[pP][dD][fF]
