@@ -3,7 +3,7 @@ import {
   displayOptionId,
   remapOptionReferences,
 } from "../utils/answer-order.js";
-import { practicalCaseArticleLabel } from "../utils/practical-case.js";
+import { practicalCaseArticleLabel, practicalCaseHeadingLabel } from "../utils/practical-case.js";
 import { backLink, questionCount, themeDisclosure } from "./layout.js";
 
 function stateFor(question, selected) {
@@ -52,7 +52,7 @@ function renderTheoryReference(reference) {
   `;
 }
 
-function renderOptions(question, selected) {
+function renderOptions(question, selected, correctLabel = "Respuesta correcta") {
   return `
     <ol class="review-options" aria-label="Opciones de la pregunta">
       ${question.opciones.map((option) => {
@@ -70,7 +70,7 @@ function renderOptions(question, selected) {
             ? statusIcon("incorrect")
             : "";
         const stateLabel = isCorrect
-          ? "Respuesta correcta"
+          ? correctLabel
           : isSelectedIncorrect
             ? "Tu respuesta"
             : "";
@@ -91,6 +91,7 @@ function renderOptions(question, selected) {
 function renderExplanation(question, explanation) {
   if (!explanation && !question.explicacion) return "";
   if (!explanation) {
+    const reference = practicalCaseArticleLabel(question.caso);
     return `
       <details class="review-explanation review-practical-explanation">
         <summary>
@@ -98,10 +99,10 @@ function renderExplanation(question, explanation) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"></path></svg>
         </summary>
         <div class="review-explanation-content">
-          <p class="review-explanation-reference">
+          ${reference ? `<p class="review-explanation-reference">
             <span>Referencia teórica</span>
-            ${escapeHtml(practicalCaseArticleLabel(question.caso))}
-          </p>
+            ${escapeHtml(reference)}
+          </p>` : ""}
           <p class="review-explanation-label">Explicación de la solución</p>
           <p>${escapeHtml(question.explicacion)}</p>
         </div>
@@ -173,14 +174,15 @@ export function renderReview(root, test, result, { backHref }) {
             const selected = result.answers[String(question.id)] ?? null;
             const state = stateFor(question, selected);
             const explanation = explanationByQuestionId.get(String(question.id));
-            const hasTheoryNote = Boolean(explanation?.notaRevision);
+            const practicalNote = question.caso ? question.notaRevision : undefined;
+            const hasTheoryNote = Boolean(explanation?.notaRevision || practicalNote);
             const previousCaseId = test.preguntas[index - 1]?.caso?.id;
             const startsCase = question.caso && question.caso.id !== previousCaseId;
             return `
               <li class="review-summary-row${hasTheoryNote ? " has-theory-note" : ""}" data-review-state="${state.key}">
                 ${startsCase
                   ? `<section class="review-case-context" aria-label="Caso ${question.caso.numero}">
-                      <p class="eyebrow">Caso ${question.caso.numero} · ${escapeHtml(practicalCaseArticleLabel(question.caso))}</p>
+                      <p class="eyebrow">${escapeHtml(practicalCaseHeadingLabel(question.caso))}</p>
                       <h2>${escapeHtml(question.caso.titulo)}</h2>
                       <p>${escapeHtml(question.caso.supuesto)}</p>
                     </section>`
@@ -189,16 +191,17 @@ export function renderReview(root, test, result, { backHref }) {
                   <span class="review-question-number">Pregunta ${index + 1}</span>
                   <span class="review-summary-statuses">
                     ${hasTheoryNote
-                      ? `<span class="review-theory-flag">${theoryNoteIcon()} Revisar teoría</span>`
+                      ? `<span class="review-theory-flag">${theoryNoteIcon()} ${practicalNote ? "Incoherencia: revisar" : "Revisar teoría"}</span>`
                       : ""}
                     <span class="review-outcome review-outcome-${state.key}">
                       ${statusIcon(state.key)}
-                      ${state.label}
+                      ${practicalNote && state.key === "correct" ? "Coincide con la plantilla" : state.label}
                     </span>
                   </span>
                 </div>
                 <h2 class="review-question-text">${escapeHtml(question.enunciado)}</h2>
-                ${renderOptions(question, selected)}
+                ${renderOptions(question, selected, practicalNote ? "Respuesta de la plantilla" : undefined)}
+                ${renderTheoryNote(practicalNote, question)}
                 ${renderExplanation(question, explanation)}
               </li>
             `;

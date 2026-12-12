@@ -246,6 +246,23 @@ function validateSourceClassification(resource, path, errors) {
   }
 }
 
+function validateReviewNote(note, path, errors) {
+  if (note === undefined) return;
+  if (!note || typeof note !== "object" || Array.isArray(note)) {
+    errors.push(`${path}: debe ser un objeto.`);
+    return;
+  }
+  if (note.tipo !== "discrepancia-teorica") {
+    errors.push(`${path}.tipo: debe ser discrepancia-teorica.`);
+  }
+  if (!isNonEmptyString(note.titulo)) {
+    errors.push(`${path}.titulo: debe contener texto.`);
+  }
+  if (!isNonEmptyString(note.texto)) {
+    errors.push(`${path}.texto: debe contener texto.`);
+  }
+}
+
 function validateAnswerExplanations(test, path, errors) {
   const explanations = test.explicaciones;
   if (explanations === undefined) return;
@@ -330,24 +347,7 @@ function validateAnswerExplanations(test, path, errors) {
         );
       }
     }
-    const reviewNote = explanation.notaRevision;
-    if (reviewNote !== undefined) {
-      if (!reviewNote || typeof reviewNote !== "object" || Array.isArray(reviewNote)) {
-        errors.push(`${explanationPath}.notaRevision: debe ser un objeto.`);
-      } else {
-        if (reviewNote.tipo !== "discrepancia-teorica") {
-          errors.push(
-            `${explanationPath}.notaRevision.tipo: debe ser discrepancia-teorica.`,
-          );
-        }
-        if (!isNonEmptyString(reviewNote.titulo)) {
-          errors.push(`${explanationPath}.notaRevision.titulo: debe contener texto.`);
-        }
-        if (!isNonEmptyString(reviewNote.texto)) {
-          errors.push(`${explanationPath}.notaRevision.texto: debe contener texto.`);
-        }
-      }
-    }
+    validateReviewNote(explanation.notaRevision, `${explanationPath}.notaRevision`, errors);
     if (
       !explanation.descartes ||
       typeof explanation.descartes !== "object" ||
@@ -483,18 +483,20 @@ function validatePracticalCase(resource, path, errors) {
     if (!Number.isInteger(item.numero) || item.numero < 1) {
       errors.push(`${casePath}.numero: debe ser un entero positivo.`);
     }
-    const hasArticle = Number.isInteger(item.articulo) && item.articulo > 0;
-    const hasArticles =
+    const hasArticle = item.articulo !== undefined;
+    const hasArticles = item.articulos !== undefined;
+    const hasValidArticles =
       Array.isArray(item.articulos) &&
       item.articulos.length > 0 &&
       item.articulos.every(
         (article) => Number.isInteger(article) && article > 0,
       ) &&
       new Set(item.articulos).size === item.articulos.length;
-    if (!hasArticle && !hasArticles) {
-      errors.push(
-        `${casePath}: debe identificar uno o varios artículos válidos.`,
-      );
+    if (hasArticle && (!Number.isInteger(item.articulo) || item.articulo < 1)) {
+      errors.push(`${casePath}.articulo: debe ser un entero positivo.`);
+    }
+    if (hasArticles && !hasValidArticles) {
+      errors.push(`${casePath}.articulos: debe contener artículos válidos y únicos.`);
     }
     if (hasArticle && hasArticles) {
       errors.push(`${casePath}: no debe combinar articulo y articulos.`);
@@ -513,6 +515,11 @@ function validatePracticalCase(resource, path, errors) {
           `${casePath}.preguntas[${questionIndex}].explicacion: debe contener texto.`,
         );
       }
+      validateReviewNote(
+        question?.notaRevision,
+        `${casePath}.preguntas[${questionIndex}].notaRevision`,
+        errors,
+      );
     });
   });
 

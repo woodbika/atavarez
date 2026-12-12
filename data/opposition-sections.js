@@ -20,7 +20,7 @@ export function gobiernoVascoThemeCategory(themeId) {
   if (number >= 19 && number <= 22) return GOBIERNO_VASCO_THEME_CATEGORIES[3];
   if (number >= 23 && number <= 26) return GOBIERNO_VASCO_THEME_CATEGORIES[4];
   if (number === 27) return GOBIERNO_VASCO_THEME_CATEGORIES[5];
-  if (number >= 28 && number <= 34) return GOBIERNO_VASCO_THEME_CATEGORIES[6];
+  if (number >= 28 && number <= 35) return GOBIERNO_VASCO_THEME_CATEGORIES[6];
   return undefined;
 }
 
@@ -160,6 +160,7 @@ export const GOBIERNO_VASCO_ADMINISTRATIVO_C1_SECTIONS = Object.freeze([
     "Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público. La responsabilidad de las Administraciones Públicas, de sus autoridades y su personal (Artículos del 32 al 37).",
     26,
   ),
+  gobiernoVascoSection("35", "Supuestos prácticos", 27),
 ]);
 
 export const OSAKIDETZA_TECNICO_ESPECIALISTA_INFORMATICA_C1_SECTIONS =

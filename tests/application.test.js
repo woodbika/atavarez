@@ -217,6 +217,106 @@ test("el tema 29 incorpora el caso práctico 2 avanzado con sus ocho supuestos",
   assert.ok(root.innerHTML.includes("data-practical-finish"));
 });
 
+test("el Tema 35 ofrece los diez supuestos IVOT con sus PDF y claves originales", () => {
+  const oppositionId = "gobierno-vasco-administrativo-c1";
+  const repository = new ResourceRepository(resources, oppositions, questionBanks);
+  const theme = repository.getTheme(oppositionId, "35");
+  assert.equal(theme.titulo, "Supuestos prácticos");
+  assert.equal(theme.category, "Procedimiento administrativo");
+
+  const items = repository.getResources(oppositionId, "35");
+  const expected = [
+    ["supuesto-practico-ley-39-2015-articulo-24", 5, "cabbbbaabb", [10]],
+    ["supuesto-practico-nulidad-y-anulabilidad", 5, "abcbdaccbb", [4, 7, 10]],
+    ["supuesto-practico-ley-39-2015-general-i", 3, "abbbcdac", [4, 8]],
+    ["supuesto-practico-ley-39-2015-notificaciones", 4, "aabcbbcbda", [4]],
+    ["supuesto-practico-leyes-39-2015-y-40-2015", 5, "ccbbccaabb", [5, 10]],
+    ["supuesto-practico-ley-40-2015-competencia", 4, "dbadddcacbddc", [11, 13]],
+    ["supuesto-practico-ley-39-2015-articulos-57-a-62", 4, "acbcabbbab", [7, 9]],
+    ["supuesto-practico-empleo-publico-caso-21", 6, "bcbcacdcbccc", [7]],
+    ["supuesto-practico-recursos-administrativos-i", 5, "dcabbcbbbababab", [6]],
+    ["supuesto-practico-recursos-administrativos-ii", 5, "ccacabdccab", [2, 9]],
+  ];
+  assert.deepEqual(items.map(({ id }) => id), expected.map(([id]) => id));
+  assert.equal(items.reduce((count, item) => count + item.data.preguntas.length, 0), 109);
+  assert.equal(repository.getTestById(`test-completo-${oppositionId}-tema-35`), null);
+  items.forEach((resource, index) => {
+    const [id, pages, key, notedQuestions] = expected[index];
+    const folder = `caso-practico-${String(index + 1).padStart(2, "0")}`;
+    assert.equal(resource.type, "caso-practico");
+    assert.equal(resource.data.autor.id, "ivot");
+    assert.equal(resource.data.numero, index + 1);
+    assert.equal(resource.source.archivo, `${id}.pdf`);
+    assert.equal(resource.source.paginas, pages);
+    assert.ok(resource.source.url.endsWith(`/tema-35/${folder}/${id}.pdf`));
+    assert.equal(repository.getTestById(id), null);
+    assert.equal(repository.getAssessmentById(id), resource.data);
+    assert.equal(resource.data.casos.length, 1);
+    const questions = resource.data.preguntas;
+    assert.equal(questions.map(({ respuestaCorrecta }) => respuestaCorrecta).join(""), key, id);
+    assert.ok(questions.every(({ explicacion }) => explicacion.trim().length > 0), id);
+    assert.deepEqual(questions.flatMap(({ notaRevision }, questionIndex) =>
+      notaRevision?.tipo === "discrepancia-teorica" ? [questionIndex + 1] : []),
+    notedQuestions, id);
+  });
+  assert.equal(items[0].data.casos[0].articulo, 24);
+  assert.deepEqual(items[6].data.casos[0].articulos, [57, 58, 59, 60, 61, 62]);
+});
+
+test("los supuestos de alcance general se leen y corrigen sin atribuirles un artículo único", () => {
+  const resource = resources.find(({ id }) => id === "supuesto-practico-recursos-administrativos-ii");
+  const session = new TestSession(resource.data);
+  const root = { innerHTML: "" };
+  renderPracticalCase(root, session, { backHref: "#/recursos", backLabel: "Recursos del tema" });
+  assert.match(root.innerHTML, /1 caso · 11 preguntas/);
+  assert.match(root.innerHTML, /<p class="eyebrow">Caso 1<\/p>/);
+  assert.doesNotMatch(root.innerHTML, /Artículo undefined|la regla actual del BOE/);
+
+  session.selectAnswerForQuestion("pregunta-09", "c");
+  const result = session.calculateResult();
+  assert.equal(result.correct, 1);
+  renderReview(root, resource.data, result, { backHref: "#/recursos" });
+  const warning = root.innerHTML.indexOf("la plantilla aplica a un caso de 2011");
+  assert.ok(warning >= 0);
+  assert.match(root.innerHTML.slice(warning, root.innerHTML.indexOf("<details", warning)), /59\.5/);
+  assert.doesNotMatch(root.innerHTML, /Artículo undefined|Referencia teórica/);
+
+  const invalid = structuredClone(resource);
+  invalid.data.casos[0].articulos = [];
+  assert.ok(validateResources([invalid], oppositions, authors, questionBanks).some(
+    (error) => error.includes("articulos: debe contener artículos válidos"),
+  ));
+});
+
+test("la pregunta 10 puntúa según IVOT y avisa de la incoherencia sin desplegar la explicación", () => {
+  const resource = resources.find(({ id }) => id === "supuesto-practico-ley-39-2015-articulo-24");
+  const session = new TestSession(resource.data);
+  const root = { innerHTML: "" };
+  renderPracticalCase(root, session, { backHref: "#/recursos", backLabel: "Recursos del tema" });
+  assert.match(root.innerHTML, /1 caso · 10 preguntas/);
+  assert.doesNotMatch(root.innerHTML, /incoherencia|Coincide con la plantilla/);
+
+  session.selectAnswerForQuestion("pregunta-10", "b");
+  const result = session.calculateResult();
+  assert.equal(result.correct, 1);
+  renderReview(root, resource.data, result, { backHref: "#/recursos" });
+  const questionMarkup = root.innerHTML.slice(root.innerHTML.indexOf("has-theory-note"));
+  assert.match(questionMarkup, /Pregunta 10/);
+  assert.match(questionMarkup, /Incoherencia: revisar/);
+  assert.match(questionMarkup, /Coincide con la plantilla/);
+  assert.match(questionMarkup, /Respuesta de la plantilla/);
+  const warning = questionMarkup.indexOf("incoherencia en la vía de recurso");
+  assert.ok(warning >= 0 && warning < questionMarkup.indexOf("<details"));
+  assert.match(questionMarkup, /114\.1\.e/);
+  assert.match(questionMarkup, /121\.1/);
+
+  const invalid = structuredClone(resource);
+  invalid.data.casos[0].preguntas[9].notaRevision.texto = "";
+  assert.ok(validateResources([invalid], oppositions, authors, questionBanks).some(
+    (error) => error.includes("notaRevision.texto: debe contener texto"),
+  ));
+});
+
 test("todos los tests IVOT del Tema 1 explican sus respuestas", () => {
   const themeResources = resources.filter(
     (resource) =>
@@ -2526,7 +2626,7 @@ test("los temas del Gobierno Vasco se clasifican por áreas de contenido", () =>
     [19, 22, "Organización y gestión administrativa"],
     [23, 26, "Atención a la ciudadanía"],
     [27, 27, "Biblioteca"],
-    [28, 34, "Procedimiento administrativo"],
+    [28, 35, "Procedimiento administrativo"],
   ];
 
   assert.deepEqual(

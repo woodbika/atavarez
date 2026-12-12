@@ -1,5 +1,5 @@
 import { escapeHtml, formatDisplayTitle } from "../utils/text.js";
-import { practicalCaseArticleLabel } from "../utils/practical-case.js";
+import { practicalCaseHeadingLabel } from "../utils/practical-case.js";
 import { backLink, themeDisclosure } from "./layout.js";
 
 function renderQuestion(question, questionNumber, selected) {
@@ -34,6 +34,9 @@ function renderQuestion(question, questionNumber, selected) {
 export function renderPracticalCase(root, session, { backHref, backLabel }) {
   const practicalCase = session.test;
   const total = practicalCase.preguntas.length;
+  const caseCount = practicalCase.casos.length;
+  const caseLabel = caseCount === 1 ? "caso" : "casos";
+  const scenarioLabel = caseCount === 1 ? "supuesto" : "supuestos";
   let questionNumber = 0;
 
   root.innerHTML = `
@@ -47,12 +50,12 @@ export function renderPracticalCase(root, session, { backHref, backLabel }) {
           ${themeDisclosure(practicalCase)}
         </div>
         <h1 id="practical-case-title">${escapeHtml(formatDisplayTitle(practicalCase.titulo))}</h1>
-        <p class="study-question-count">${practicalCase.casos.length} casos · ${total} preguntas</p>
+        <p class="study-question-count">${caseCount} ${caseLabel} · ${total} preguntas</p>
       </header>
 
       <div class="practical-progress" aria-live="polite">
         <div class="progress-label">
-          <span>${practicalCase.casos.length} supuestos</span>
+          <span>${caseCount} ${scenarioLabel}</span>
           <span data-practical-answered>${session.answeredCount()} de ${total} respondidas</span>
         </div>
         <div class="progress-track" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${session.answeredCount()}">
@@ -65,7 +68,7 @@ export function renderPracticalCase(root, session, { backHref, backLabel }) {
           <article class="practical-case-block" aria-labelledby="${escapeHtml(item.id)}-title">
             <header class="practical-case-block-heading">
               <div>
-                <p class="eyebrow">Caso ${item.numero} · ${escapeHtml(practicalCaseArticleLabel(item))}</p>
+                <p class="eyebrow">${escapeHtml(practicalCaseHeadingLabel(item))}</p>
                 <h2 id="${escapeHtml(item.id)}-title">${escapeHtml(item.titulo)}</h2>
               </div>
               <span>${item.preguntas.length} ${item.preguntas.length === 1 ? "pregunta" : "preguntas"}</span>

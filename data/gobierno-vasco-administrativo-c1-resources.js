@@ -193,6 +193,7 @@ import teoriaProcedimientoAdministrativo from "./resources/gobierno-vasco-admini
 import teoriaFasesProcedimientoAdministrativo from "./resources/gobierno-vasco-administrativo-c1/tema-32/teoria/tema-32-fases-procedimiento-administrativo.js";
 import teoriaRevisionActos from "./resources/gobierno-vasco-administrativo-c1/tema-33/teoria/tema-33-revision-actos.js";
 import teoriaResponsabilidadAdministraciones from "./resources/gobierno-vasco-administrativo-c1/tema-34/teoria/tema-34-responsabilidad-administraciones.js";
+import { supuestosPracticosTema35 } from "./practical-cases/gobierno-vasco-administrativo-c1/tema-35/index.js";
 
 const relatedTheoryByTestId = new Map([
   [testEstructura.id, {
@@ -996,4 +997,5 @@ export const gobiernoVascoAdministrativoC1Resources = Object.freeze([
   theoryResource(teoriaResponsabilidadAdministraciones),
   testResource(testLey40Articulos32y33),
   testResource(testLey40Articulos34a37),
+  ...supuestosPracticosTema35.map(practicalCaseResource),
 ]);

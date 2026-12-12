@@ -3390,6 +3390,7 @@ h3 {
   color: color-mix(in srgb, var(--ink) 88%, var(--muted));
   font-size: 0.92rem;
   line-height: 1.7;
+  white-space: pre-line;
 }
 
 .practical-case-statement .practical-case-statement-label {
@@ -3532,6 +3533,7 @@ h3 {
   margin: 0;
   color: var(--muted);
   font-size: 0.84rem;
+  white-space: pre-line;
   line-height: 1.6;
 }
 
@@ -4839,18 +4841,19 @@ body.focus-mode {
   color: var(--brand);
 }
 
-.review-explanation-content .review-theory-note-title {
-  margin: 0 0 3px;
-  color: var(--brand);
-  font-size: 0.72rem;
-  font-weight: 620;
-}
-
+.review-theory-note p,
 .review-explanation-content p {
   margin: 0;
   color: var(--ink);
   font-size: 0.76rem;
   line-height: 1.55;
+}
+
+.review-theory-note .review-theory-note-title {
+  margin: 0 0 3px;
+  color: var(--brand);
+  font-size: 0.72rem;
+  font-weight: 620;
 }
 
 .review-explanation-content .review-explanation-label {

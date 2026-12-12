@@ -1,5 +1,6 @@
 export function practicalCaseArticleLabel(item) {
-  const articles = item.articulos ?? [item.articulo];
+  const articles = item.articulos ?? (item.articulo ? [item.articulo] : []);
+  if (!articles.length) return "";
 
   if (articles.length === 1) return `Artículo ${articles[0]}`;
 
@@ -16,4 +17,9 @@ export function practicalCaseArticleLabel(item) {
   }
 
   return `Artículos ${articles.slice(0, -1).join(", ")} y ${articles.at(-1)}`;
+}
+
+export function practicalCaseHeadingLabel(item) {
+  const label = practicalCaseArticleLabel(item);
+  return label ? `Caso ${item.numero} · ${label}` : `Caso ${item.numero}`;
 }

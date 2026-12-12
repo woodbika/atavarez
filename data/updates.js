@@ -1,5 +1,13 @@
 export const updates = Object.freeze([
   Object.freeze({
+    id: "supuestos-practicos-tema-35",
+    category: "Nuevos recursos",
+    publishedAt: "2026-12-12T22:13:09+01:00",
+    title: "Tema 35: supuestos prácticos del Gobierno Vasco",
+    description:
+      "El Tema 35 reúne diez supuestos IVOT con 109 preguntas, acceso a los PDF originales y explicaciones para cada respuesta. La revisión señala las incoherencias detectadas sin cambiar la plantilla de corrección.",
+  }),
+  Object.freeze({
     id: "teoria-tests-registros-electronicos-tema-20",
     category: "Nuevos recursos",
     publishedAt: "2026-12-04T13:41:16+01:00",

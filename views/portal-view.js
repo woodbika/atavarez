@@ -389,7 +389,7 @@ export function renderResources(
             <div class="card-topline">
               <span class="resource-type ${isComplete ? "resource-type-complete" : ""} ${isTheory ? "resource-type-theory" : ""} ${isSummary ? "resource-type-summary" : ""} ${isExplanation ? "resource-type-explanation" : ""} ${isPracticalCase ? "resource-type-practical" : ""}">${escapeHtml(resourceTypeLabel)}</span>
               ${isPracticalCase
-                ? `<span class="question-count">${test.casos.length} casos · ${test.preguntas.length} preguntas</span>`
+                ? `<span class="question-count">${plural(test.casos.length, "caso", "casos")} · ${plural(test.preguntas.length, "pregunta", "preguntas")}</span>`
                 : resource.type === "test"
                 ? `<span class="question-count">${escapeHtml(questionCountLabel)}</span>`
                 : ""}
