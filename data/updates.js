@@ -1,5 +1,13 @@
 export const updates = Object.freeze([
   Object.freeze({
+    id: "teoria-test-documento-administrativo-tema-21",
+    category: "Nuevos recursos",
+    publishedAt: "2026-12-12T22:34:46+01:00",
+    title: "Tema 21: el documento administrativo",
+    description:
+      "El Tema 21 incorpora teoría sobre el documento y el expediente administrativo, con lectura estructurada y acceso al PDF original. Incluye un test IVOT de 15 preguntas sobre la emisión de documentos y las copias auténticas (artículos 26 y 27 de la Ley 39/2015), con explicaciones para cada respuesta.",
+  }),
+  Object.freeze({
     id: "supuestos-practicos-tema-35",
     category: "Nuevos recursos",
     publishedAt: "2026-12-12T22:13:09+01:00",

@@ -28,6 +28,7 @@ import explicacionesTema17 from "./explanations/gobierno-vasco-administrativo-c1
 import explicacionesTema18 from "./explanations/gobierno-vasco-administrativo-c1/tema-18/index.js";
 import explicacionesTema19 from "./explanations/gobierno-vasco-administrativo-c1/tema-19/index.js";
 import explicacionesTema20 from "./explanations/gobierno-vasco-administrativo-c1/tema-20/index.js";
+import explicacionesDocumentoAdministrativo from "./explanations/gobierno-vasco-administrativo-c1/tema-21/test-documento-administrativo-articulos-26-y-27.js";
 import explicacionesTema28 from "./explanations/gobierno-vasco-administrativo-c1/tema-28/index.js";
 import explicacionesTema29 from "./explanations/gobierno-vasco-administrativo-c1/tema-29/index.js";
 import explicacionesTema30 from "./explanations/gobierno-vasco-administrativo-c1/tema-30/index.js";
@@ -128,6 +129,7 @@ import testGestionDocumentacionArchivos7 from "./tests/gobierno-vasco-administra
 import testRegistrosElectronicosEuskadi1 from "./tests/gobierno-vasco-administrativo-c1/tema-20/tests-ivot/test-registros-electronicos-euskadi-numero-1.js";
 import testRegistrosElectronicosEuskadi2 from "./tests/gobierno-vasco-administrativo-c1/tema-20/tests-ivot/test-registros-electronicos-euskadi-numero-2.js";
 import testRegistrosElectronicosEuskadi3 from "./tests/gobierno-vasco-administrativo-c1/tema-20/tests-ivot/test-registros-electronicos-euskadi-numero-3.js";
+import testDocumentoAdministrativo from "./tests/gobierno-vasco-administrativo-c1/tema-21/tests-ivot/test-documento-administrativo-articulos-26-y-27.js";
 import testFuentesDerecho1 from "./tests/gobierno-vasco-administrativo-c1/tema-28/tests-ivot/test-de-fuentes-del-derecho-1.js";
 import testFuentesDerecho2 from "./tests/gobierno-vasco-administrativo-c1/tema-28/tests-ivot/test-de-fuentes-del-derecho-2.js";
 import testLey40Articulos5a7 from "./tests/gobierno-vasco-administrativo-c1/tema-29/tests-ivot/test-de-la-ley-40-2015-articulos-5-a-7.js";
@@ -182,6 +184,7 @@ import teoriaEmpleoPublicoVasco from "./resources/gobierno-vasco-administrativo-
 import teoriaAccesoEmpleoPublicoVasco from "./resources/gobierno-vasco-administrativo-c1/tema-18/teoria/tema-18-empleo-publico-vasco.js";
 import teoriaGestionDocumental from "./resources/gobierno-vasco-administrativo-c1/tema-19/teoria/tema-19-gobierno-vasco.js";
 import teoriaRegistrosElectronicosEuskadi from "./resources/gobierno-vasco-administrativo-c1/tema-20/teoria/tema-20-gobierno-vasco.js";
+import teoriaDocumentoAdministrativo from "./resources/gobierno-vasco-administrativo-c1/tema-21/teoria/tema-21-documento-administrativo.js";
 import resumenSituacionesAdministrativas from "./resources/gobierno-vasco-administrativo-c1/tema-18/resumen/resumen-situaciones-administrativas.js";
 import explicacionAdscripcionProvisional from "./resources/gobierno-vasco-administrativo-c1/tema-18/explicaciones/articulo-105-adscripcion-provisional.js";
 import teoriaFuentesDerechoAdministrativo from "./resources/gobierno-vasco-administrativo-c1/tema-28/teoria/tema-28-fuentes-derecho-administrativo.js";
@@ -603,6 +606,21 @@ const relatedTheoryByTestId = new Map([
       "sistemas-de-interoperabilidad",
     ] },
   }],
+  [testDocumentoAdministrativo.id, {
+    resourceId: teoriaDocumentoAdministrativo.id,
+    selection: { blockIds: [
+      "emision-documentos-articulo-26",
+      "documentos-administrativos-validos",
+      "firma-electronica",
+      "documentos-otros-formatos",
+      "copias-autenticas-articulo-27",
+      "personal-habilitado-y-registro",
+      "digitalizacion",
+      "requisitos-copias-autenticas",
+      "derecho-a-solicitar-copias",
+      "copias-con-legislacion-especifica",
+    ] },
+  }],
   [testFuentesDerecho1.id, {
     resourceId: teoriaFuentesDerechoAdministrativo.id,
     selection: {
@@ -814,6 +832,7 @@ const answerExplanationsByTestId = new Map([
   ...explicacionesTema18.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema19.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema20.map((explanations) => [explanations.testId, explanations]),
+  [explicacionesDocumentoAdministrativo.testId, explicacionesDocumentoAdministrativo],
   ...explicacionesTema28.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema29.map((explanations) => [explanations.testId, explanations]),
   ...explicacionesTema30.map((explanations) => [explanations.testId, explanations]),
@@ -953,6 +972,8 @@ export const gobiernoVascoAdministrativoC1Resources = Object.freeze([
   testResource(testRegistrosElectronicosEuskadi1),
   testResource(testRegistrosElectronicosEuskadi2),
   testResource(testRegistrosElectronicosEuskadi3),
+  theoryResource(teoriaDocumentoAdministrativo),
+  testResource(testDocumentoAdministrativo),
   theoryResource(teoriaFuentesDerechoAdministrativo),
   testResource(testFuentesDerecho1),
   testResource(testFuentesDerecho2),

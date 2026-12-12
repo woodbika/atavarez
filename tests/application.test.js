@@ -541,10 +541,10 @@ test("todas las explicaciones superan la auditoría pedagógica", () => {
   assert.deepEqual(errors, []);
   assert.deepEqual(warnings, []);
   assert.deepEqual(stats, {
-    tests: 125,
-    questions: 2487,
-    directReferences: 2342,
-    contextualReferences: 145,
+    tests: 126,
+    questions: 2502,
+    directReferences: 2356,
+    contextualReferences: 146,
     theoryDiscrepancies: 39,
   });
 });
@@ -3231,6 +3231,64 @@ test("el tema 20 ofrece la teoría con PDF, tres tests vinculados y su recopilac
   assert.equal(complete.explicaciones.preguntas.length, 52);
   assert.ok(!complete.preguntas.some(({ id }) => id === `${testIds[1]}:8`));
   assert.ok(!complete.explicaciones.preguntas.some(({ preguntaId }) => preguntaId === `${testIds[1]}:8`));
+});
+
+test("el Tema 21 ofrece el PDF, un test IVOT vinculado y su recopilación íntegra", () => {
+  const oppositionId = "gobierno-vasco-administrativo-c1";
+  const repository = new ResourceRepository(resources, oppositions, questionBanks);
+  const themes = repository.getThemes(oppositionId);
+  const position = themes.findIndex(({ numero }) => numero === "21");
+  assert.deepEqual(themes.slice(position - 1, position + 2).map(({ numero }) => numero),
+    ["20", "21", "28"]);
+  assert.equal(themes[position].category, "Organización y gestión administrativa");
+
+  const [theory, source, combined, ...rest] = repository.getResources(oppositionId, "21");
+  assert.deepEqual(rest, []);
+  assert.equal(theory.id, "tema-21-documento-administrativo");
+  assert.equal(theory.type, "teoria");
+  assert.equal(theory.source.paginas, 25);
+  assert.match(theory.source.url, /\/tema-21\/teoria\/tema-21-documento-administrativo\.pdf$/);
+  assert.equal(source.id, "test-documento-administrativo-articulos-26-y-27");
+  assert.equal(source.author.id, "ivot");
+  assert.equal(source.data.fuente.url, undefined);
+  assert.equal(source.data.preguntas.map(({ respuestaCorrecta }) => respuestaCorrecta).join(""),
+    "aacacabbccbbaac");
+
+  const { resourceId, selection: { blockIds } } = source.relatedTheory;
+  assert.equal(resourceId, theory.id);
+  assert.equal(source.theoryNotice, undefined);
+  assert.deepEqual(blockIds, [
+    "emision-documentos-articulo-26",
+    "documentos-administrativos-validos",
+    "firma-electronica",
+    "documentos-otros-formatos",
+    "copias-autenticas-articulo-27",
+    "personal-habilitado-y-registro",
+    "digitalizacion",
+    "requisitos-copias-autenticas",
+    "derecho-a-solicitar-copias",
+    "copias-con-legislacion-especifica",
+  ]);
+  const availableBlocks = new Set(theory.data.bloques.map(({ id }) => id));
+  assert.ok(blockIds.every((id) => availableBlocks.has(id)));
+  const explanations = source.data.explicaciones.preguntas;
+  assert.deepEqual(explanations.map(({ preguntaId }) => preguntaId),
+    source.data.preguntas.map(({ id }) => id));
+  assert.ok(explanations.every(({ referencia }) => blockIds.includes(referencia.bloqueId)));
+  assert.deepEqual(explanations.filter(({ referencia }) => referencia.alcance === "contextual")
+    .map(({ preguntaId }) => preguntaId), [6]);
+  assert.ok(explanations.every(({ notaRevision }) => notaRevision === undefined));
+
+  assert.equal(combined.id, `test-completo-${oppositionId}-tema-21`);
+  assert.deepEqual(combined.data.fuente.tests, [source.id]);
+  assert.deepEqual(combined.data.preguntas, source.data.preguntas.map((question) => ({
+    ...question,
+    id: `${source.id}:${question.id}`,
+  })));
+  assert.deepEqual(combined.data.explicaciones.preguntas, explanations.map((explanation) => ({
+    ...explanation,
+    preguntaId: `${source.id}:${explanation.preguntaId}`,
+  })));
 });
 
 test("el test 2 del tema 20 conserva la pregunta impugnable sin asignarle una solución", () => {

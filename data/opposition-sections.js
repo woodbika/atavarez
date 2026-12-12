@@ -126,41 +126,46 @@ export const GOBIERNO_VASCO_ADMINISTRATIVO_C1_SECTIONS = Object.freeze([
     19,
   ),
   gobiernoVascoSection(
+    "21",
+    "El documento administrativo. El expediente administrativo: forma, contenido y formación. Acceso al expediente y consulta del expediente administrativo: modos, personas habilitadas, negación del acceso al expediente. La expedición de copias y certificaciones de documentos.",
+    20,
+  ),
+  gobiernoVascoSection(
     "28",
     "Fuentes del derecho administrativo. La ley: concepto y clases. El reglamento: titularidad de la potestad reglamentaria y sus límites. La jerarquía normativa. El principio de legalidad en la administración pública.",
-    20,
+    21,
   ),
   gobiernoVascoSection(
     "29",
     "La organización administrativa: los órganos administrativos. Órganos colegiados. Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público.",
-    21,
+    22,
   ),
   gobiernoVascoSection(
     "30",
     "El acto administrativo: concepto, producción, contenido, motivación y forma. La eficacia del acto administrativo. Silencio administrativo. Nulidad y anulabilidad. Ley 39/2015, de 1 de octubre, de Procedimiento Administrativo Común de las Administraciones Públicas.",
-    22,
+    23,
   ),
   gobiernoVascoSection(
     "31",
     "Procedimiento administrativo: principios generales. Personas interesadas. Abstención y recusación. Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público.",
-    23,
+    24,
   ),
   gobiernoVascoSection(
     "32",
     "Fases del procedimiento administrativo (Artículos del 53 al 96).",
-    24,
+    25,
   ),
   gobiernoVascoSection(
     "33",
     "Ley 39/2015, de 1 de octubre, de Procedimiento Administrativo Común de las Administraciones Públicas. Revisión de los actos: recursos administrativos, revisión de oficio y revocación. Rectificación de errores materiales.",
-    25,
+    26,
   ),
   gobiernoVascoSection(
     "34",
     "Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público. La responsabilidad de las Administraciones Públicas, de sus autoridades y su personal (Artículos del 32 al 37).",
-    26,
+    27,
   ),
-  gobiernoVascoSection("35", "Supuestos prácticos", 27),
+  gobiernoVascoSection("35", "Supuestos prácticos", 28),
 ]);
 
 export const OSAKIDETZA_TECNICO_ESPECIALISTA_INFORMATICA_C1_SECTIONS =
