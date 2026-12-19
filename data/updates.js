@@ -1,5 +1,13 @@
 export const updates = Object.freeze([
   Object.freeze({
+    id: "supuestos-practicos-11-a-13-tema-35",
+    category: "Nuevos recursos",
+    publishedAt: "2026-12-18T23:35:25+01:00",
+    title: "Tres nuevos supuestos prácticos en el Tema 35",
+    description:
+      "Se añaden tres supuestos IVOT sobre empleo público y procedimiento administrativo, gastos presupuestarios y selección de funcionariado. Son 42 preguntas nuevas con explicaciones y acceso a los PDF originales. La revisión señala las respuestas que requieren un matiz sin cambiar la plantilla de corrección.",
+  }),
+  Object.freeze({
     id: "teoria-test-documento-administrativo-tema-21",
     category: "Nuevos recursos",
     publishedAt: "2026-12-12T22:34:46+01:00",

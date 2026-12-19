@@ -8,6 +8,9 @@ import supuesto7 from "./caso-practico-07/supuesto-practico-ley-39-2015-articulo
 import supuesto8 from "./caso-practico-08/supuesto-practico-empleo-publico-caso-21.js";
 import supuesto9 from "./caso-practico-09/supuesto-practico-recursos-administrativos-i.js";
 import supuesto10 from "./caso-practico-10/supuesto-practico-recursos-administrativos-ii.js";
+import supuesto11 from "./caso-practico-11/supuesto-practico-empleo-publico-y-procedimiento-administrativo.js";
+import supuesto12 from "./caso-practico-12/supuesto-practico-gastos-presupuestarios.js";
+import supuesto13 from "./caso-practico-13/supuesto-practico-seleccion-de-funcionariado.js";
 
 export const supuestosPracticosTema35 = Object.freeze([
   supuesto1,
@@ -20,4 +23,7 @@ export const supuestosPracticosTema35 = Object.freeze([
   supuesto8,
   supuesto9,
   supuesto10,
+  supuesto11,
+  supuesto12,
+  supuesto13,
 ]);

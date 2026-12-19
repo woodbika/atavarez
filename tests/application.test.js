@@ -217,7 +217,7 @@ test("el tema 29 incorpora el caso práctico 2 avanzado con sus ocho supuestos",
   assert.ok(root.innerHTML.includes("data-practical-finish"));
 });
 
-test("el Tema 35 ofrece los diez supuestos IVOT con sus PDF y claves originales", () => {
+test("el Tema 35 ofrece trece supuestos IVOT con sus PDF y claves originales", () => {
   const oppositionId = "gobierno-vasco-administrativo-c1";
   const repository = new ResourceRepository(resources, oppositions, questionBanks);
   const theme = repository.getTheme(oppositionId, "35");
@@ -236,12 +236,15 @@ test("el Tema 35 ofrece los diez supuestos IVOT con sus PDF y claves originales"
     ["supuesto-practico-empleo-publico-caso-21", 6, "bcbcacdcbccc", [7]],
     ["supuesto-practico-recursos-administrativos-i", 5, "dcabbcbbbababab", [6]],
     ["supuesto-practico-recursos-administrativos-ii", 5, "ccacabdccab", [2, 9]],
+    ["supuesto-practico-empleo-publico-y-procedimiento-administrativo", 5, "cdcbdadcbcda", [6], [7, 5]],
+    ["supuesto-practico-gastos-presupuestarios", 5, "aabadacbacbacac", [4, 14], [4, 11]],
+    ["supuesto-practico-seleccion-de-funcionariado", 5, "dcbbabaccaabdab", [13]],
   ];
   assert.deepEqual(items.map(({ id }) => id), expected.map(([id]) => id));
-  assert.equal(items.reduce((count, item) => count + item.data.preguntas.length, 0), 109);
+  assert.equal(items.reduce((count, item) => count + item.data.preguntas.length, 0), 151);
   assert.equal(repository.getTestById(`test-completo-${oppositionId}-tema-35`), null);
   items.forEach((resource, index) => {
-    const [id, pages, key, notedQuestions] = expected[index];
+    const [id, pages, key, notedQuestions, blockSizes = [key.length]] = expected[index];
     const folder = `caso-practico-${String(index + 1).padStart(2, "0")}`;
     assert.equal(resource.type, "caso-practico");
     assert.equal(resource.data.autor.id, "ivot");
@@ -251,8 +254,10 @@ test("el Tema 35 ofrece los diez supuestos IVOT con sus PDF y claves originales"
     assert.ok(resource.source.url.endsWith(`/tema-35/${folder}/${id}.pdf`));
     assert.equal(repository.getTestById(id), null);
     assert.equal(repository.getAssessmentById(id), resource.data);
-    assert.equal(resource.data.casos.length, 1);
+    assert.deepEqual(resource.data.casos.map(({ preguntas }) => preguntas.length), blockSizes, id);
     const questions = resource.data.preguntas;
+    assert.deepEqual(questions.map(({ caso }) => caso.numero),
+      blockSizes.flatMap((size, blockIndex) => Array(size).fill(blockIndex + 1)), id);
     assert.equal(questions.map(({ respuestaCorrecta }) => respuestaCorrecta).join(""), key, id);
     assert.ok(questions.every(({ explicacion }) => explicacion.trim().length > 0), id);
     assert.deepEqual(questions.flatMap(({ notaRevision }, questionIndex) =>
@@ -261,6 +266,28 @@ test("el Tema 35 ofrece los diez supuestos IVOT con sus PDF y claves originales"
   });
   assert.equal(items[0].data.casos[0].articulo, 24);
   assert.deepEqual(items[6].data.casos[0].articulos, [57, 58, 59, 60, 61, 62]);
+});
+
+test("el supuesto de gastos muestra los dos bloques y conserva la clave pese a las notas de revisión", () => {
+  const resource = resources.find(({ id }) => id === "supuesto-practico-gastos-presupuestarios");
+  const session = new TestSession(resource.data);
+  const root = { innerHTML: "" };
+  renderPracticalCase(root, session, { backHref: "#/recursos", backLabel: "Recursos del tema" });
+  assert.match(root.innerHTML, /2 casos · 15 preguntas/);
+  assert.match(root.innerHTML, /Operaciones no financieras/);
+  assert.doesNotMatch(root.innerHTML, /el plazo de un mes no está acreditado/);
+  assert.ok(root.innerHTML.indexOf('data-practical-question="pregunta-04"') <
+    root.innerHTML.indexOf("Clasificación y ejecución del gasto del Gobierno Vasco"));
+  assert.ok(root.innerHTML.indexOf("Clasificación y ejecución del gasto del Gobierno Vasco") <
+    root.innerHTML.indexOf('data-practical-question="pregunta-05"'));
+
+  session.selectAnswerForQuestion("pregunta-04", "a");
+  const result = session.calculateResult();
+  assert.equal(result.correct, 1);
+  renderReview(root, resource.data, result, { backHref: "#/recursos" });
+  const warning = root.innerHTML.indexOf("el plazo de un mes no está acreditado");
+  assert.ok(warning >= 0);
+  assert.match(root.innerHTML.slice(warning, root.innerHTML.indexOf("<details", warning)), /190\.2/);
 });
 
 test("los supuestos de alcance general se leen y corrigen sin atribuirles un artículo único", () => {
